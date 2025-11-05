@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ollama Web Client</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Ollama Web Client</h1>
+
+        <section class="config">
+            <label for="baseUrl">Ollama API URL</label>
+            <input id="baseUrl" type="text" value="http://192.168.1.206:11434" placeholder="http://host:11434">
+
+            <div class="row">
+                <div class="field">
+                    <label for="model">Modell</label>
+                    <select id="model"></select>
+                </div>
+                <div class="field">
+                    <label for="temperature">Temperature</label>
+                    <input id="temperature" type="number" step="0.1" min="0" max="2" value="0.7">
+                </div>
+                <div class="field checkbox">
+                    <label for="stream">Stream</label>
+                    <input id="stream" type="checkbox" checked>
+                </div>
+            </div>
+        </section>
+
+        <section class="prompt">
+            <label for="system">Systemprompt (optional)</label>
+            <textarea id="system" rows="4" placeholder="Rollen-/Systemanweisung für das Modell..."></textarea>
+            <label for="prompt">Prompt</label>
+            <textarea id="prompt" rows="6" placeholder="Frage oder Anweisung eingeben..."></textarea>
+            <div class="actions">
+                <button id="send">Senden</button>
+                <button id="stop">Stop</button>
+                <button id="clear">Leeren</button>
+            </div>
+        </section>
+
+        <section class="output">
+            <div class="output-header">
+                <h2>Antwort</h2>
+                <span id="status" class="status">Bereit</span>
+            </div>
+            <pre id="response" class="response"></pre>
+        </section>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
